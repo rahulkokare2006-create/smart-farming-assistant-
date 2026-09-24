@@ -1,0 +1,10 @@
+{
+  "appId": "com.smartfarming.assistant",
+  "appName": "Smart Farming Assistant",
+  "webDir": "dist",
+  "bundledWebRuntime": false,
+  "server": {
+    "androidScheme": "http",
+    "cleartext": true
+  }
+}

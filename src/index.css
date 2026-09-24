@@ -1,0 +1,300 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+@import 'tailwindcss';
+
+@theme {
+  --font-display: 'DM Serif Display', Georgia, serif;
+  --font-body: 'Inter', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+
+  --color-forest-950: #040c06;
+  --color-forest-900: #081610;
+  --color-forest-800: #102819;
+  --color-forest-700: #1a3d26;
+  --color-forest-600: #245234;
+  --color-forest-500: #306844;
+  --color-forest-400: #4a9060;
+  --color-forest-300: #6eb888;
+  --color-forest-200: #a4d4b8;
+  --color-forest-100: #d4ecdf;
+
+  --color-cream-50: #faf8f2;
+  --color-cream-100: #f3efe4;
+  --color-cream-200: #e5ddc8;
+  --color-cream-300: #d0c8ae;
+
+  --color-earth-900: #1e1208;
+  --color-earth-800: #382010;
+  --color-earth-700: #543218;
+  --color-earth-600: #7a4e2a;
+
+  --color-gold-600: #9a7018;
+  --color-gold-500: #b88a28;
+  --color-gold-400: #cca840;
+  --color-gold-300: #e0c868;
+
+  --color-tomato-800: #7a2010;
+  --color-tomato-700: #9e3218;
+  --color-tomato-600: #c04428;
+  --color-tomato-500: #d85a3a;
+  --color-tomato-400: #e87858;
+
+  --color-amber-600: #b06820;
+  --color-amber-500: #c87c30;
+  --color-amber-400: #dc9848;
+}
+
+html, body, #root {
+  height: 100%;
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ── Theme Definitions ────────────────────────────── */
+.theme-light {
+  --bg-app: #f5f1e8;
+  --bg-card: #ffffff;
+  --bg-card-subtle: rgba(0, 0, 0, 0.03);
+  --bg-header: #ffffff;
+  --border-card: rgba(0, 0, 0, 0.07);
+  --text-main: #1a2a1e;
+  --text-sub: #5a6a5e;
+  --text-muted: #8a9a8e;
+}
+
+.theme-dark {
+  --bg-app: #06120a;
+  --bg-card: #0d2216;
+  --bg-card-subtle: rgba(74, 144, 96, 0.08);
+  --bg-header: #091a10;
+  --border-card: rgba(74, 144, 96, 0.22);
+  --text-main: #e4f0e8;
+  --text-sub: #9ac2a7;
+  --text-muted: #6a9277;
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(48, 104, 68, 0.35) transparent;
+}
+*::-webkit-scrollbar { width: 4px; height: 4px; }
+*::-webkit-scrollbar-track { background: transparent; }
+*::-webkit-scrollbar-thumb { background: rgba(48, 104, 68, 0.35); border-radius: 4px; }
+
+/* ── Keyframes ────────────────────────────────────── */
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeDown {
+  from { opacity: 0; transform: translateY(-12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes scaleIn {
+  from { opacity: 0; transform: scale(0.92); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+@keyframes particleRise {
+  0%   { transform: translateY(0) translateX(0) scale(1); opacity: 0; }
+  12%  { opacity: 0.9; }
+  88%  { opacity: 0.4; }
+  100% { transform: translateY(-180px) translateX(var(--drift, 0px)) scale(0.4); opacity: 0; }
+}
+
+@keyframes pollenDrift {
+  0%   { transform: translateY(0) translateX(0); opacity: 0; }
+  15%  { opacity: 0.7; }
+  85%  { opacity: 0.3; }
+  100% { transform: translateY(-220px) translateX(var(--drift, 30px)); opacity: 0; }
+}
+
+@keyframes liveBlip {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50%       { opacity: 0.4; transform: scale(0.8); }
+}
+
+@keyframes scanLine {
+  0%   { top: -4px; }
+  100% { top: calc(100% + 4px); }
+}
+
+@keyframes rippleOut {
+  0%   { transform: scale(1); opacity: 0.5; }
+  100% { transform: scale(2.8); opacity: 0; }
+}
+
+@keyframes stemGrow {
+  from { transform: scaleY(0); }
+  to   { transform: scaleY(1); }
+}
+
+@keyframes leafUnfold {
+  from { transform: scale(0) rotate(-20deg); opacity: 0; }
+  to   { transform: scale(1) rotate(0deg); opacity: 1; }
+}
+
+@keyframes leafUnfoldR {
+  from { transform: scale(0) rotate(20deg); opacity: 0; }
+  to   { transform: scale(1) rotate(0deg); opacity: 1; }
+}
+
+@keyframes flowerBloom {
+  from { transform: scale(0); opacity: 0; }
+  to   { transform: scale(1); opacity: 1; }
+}
+
+@keyframes fruitAppear {
+  from { transform: scale(0.2); opacity: 0; }
+  to   { transform: scale(1); opacity: 1; }
+}
+
+@keyframes ripenFill {
+  0%   { fill: #5a8a40; }
+  100% { fill: #d4522a; }
+}
+
+@keyframes wordPop {
+  0%   { opacity: 0; transform: translateY(10px) scale(0.95); letter-spacing: 0.15em; }
+  100% { opacity: 1; transform: translateY(0) scale(1); letter-spacing: 0.25em; }
+}
+
+@keyframes numberHighlight {
+  0%   { background-color: transparent; }
+  30%  { background-color: rgba(74, 144, 96, 0.18); }
+  100% { background-color: transparent; }
+}
+
+@keyframes cardEntrance {
+  from { opacity: 0; transform: translateY(14px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes shimmer {
+  0%   { background-position: -200% center; }
+  100% { background-position: 200% center; }
+}
+
+@keyframes dashLine {
+  from { stroke-dashoffset: 1000; }
+  to   { stroke-dashoffset: 0; }
+}
+
+/* ── Utility classes ──────────────────────────────── */
+
+.font-display { font-family: var(--font-display); }
+.font-mono    { font-family: var(--font-mono); }
+
+.anim-fade-in  { animation: fadeIn  0.6s ease-out forwards; }
+.anim-fade-up  { animation: fadeUp  0.7s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+.anim-fade-down { animation: fadeDown 0.5s ease-out forwards; }
+.anim-scale-in { animation: scaleIn 0.5s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+
+.live-dot {
+  display: inline-block;
+  width: 7px; height: 7px;
+  border-radius: 50%;
+  animation: liveBlip 1.8s ease-in-out infinite;
+}
+
+.particle {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+  animation: particleRise var(--duration, 8s) ease-in-out var(--delay, 0s) infinite;
+}
+
+.pollen {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+  animation: pollenDrift var(--duration, 10s) ease-in-out var(--delay, 0s) infinite;
+}
+
+.value-updated {
+  animation: numberHighlight 0.9s ease-out;
+  border-radius: 4px;
+}
+
+.card-enter {
+  animation: cardEntrance 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.scan-line {
+  position: absolute;
+  left: 0; right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, transparent, rgba(74, 144, 96, 0.9), transparent);
+  animation: scanLine 1.6s ease-in-out infinite;
+  pointer-events: none;
+}
+
+.ripple-ring {
+  position: absolute;
+  border-radius: 50%;
+  border: 1.5px solid currentColor;
+  animation: rippleOut 1.8s ease-out infinite;
+}
+
+.shimmer-loading {
+  background: linear-gradient(90deg,
+    rgba(255,255,255,0) 0%,
+    rgba(255,255,255,0.4) 50%,
+    rgba(255,255,255,0) 100%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.4s ease-in-out infinite;
+}
+
+.svg-line-draw {
+  stroke-dasharray: 1000;
+  stroke-dashoffset: 1000;
+  animation: dashLine 1.5s ease-out forwards;
+}
+
+/* ── Plant growth SVG keyframes ──────────────────── */
+
+.plant-stem {
+  transform-origin: bottom center;
+  animation: stemGrow 0.7s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.plant-leaf-l {
+  animation: leafUnfold 0.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.plant-leaf-r {
+  animation: leafUnfoldR 0.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.plant-flower {
+  animation: flowerBloom 0.7s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.plant-fruit {
+  animation: fruitAppear 0.7s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.plant-ripe {
+  animation: ripenFill 1.2s ease-in-out forwards;
+}
+
+/* ── Reduced motion ───────────────────────────────── */
+
+@media (prefers-reduced-motion: reduce) {
+  .particle, .pollen { display: none; }
+  .anim-fade-up, .anim-fade-in, .anim-scale-in, .anim-fade-down {
+    animation: fadeIn 0.2s ease-out forwards;
+  }
+  .plant-stem, .plant-leaf-l, .plant-leaf-r, .plant-flower, .plant-fruit {
+    animation: fadeIn 0.3s ease-out forwards;
+  }
+}

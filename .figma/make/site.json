@@ -1,0 +1,10 @@
+{
+  "description": "This Smart Farming Assistant empowers farmers with real-time data on crop health, disease risk, and irrigation needs, enhancing decision-making for optimal yields.",
+  "robots": {
+    "index": false
+  },
+  "accessibility": {
+    "addBypassLinks": false,
+    "ignoreReducedMotion": false
+  }
+}
