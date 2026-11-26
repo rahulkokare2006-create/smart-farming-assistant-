@@ -59,12 +59,7 @@ export default function Navigation({ currentView, onNavigate, farmerName, unread
         {/* Logo */}
         <div className="px-6 py-5 border-b" style={{ borderColor: 'var(--border-card)' }}>
           <div className="flex items-center gap-3">
-            <div className="w-8 h-8 rounded-xl flex items-center justify-center flex-shrink-0 shadow-xs"
-              style={{ background: 'linear-gradient(135deg, #059669 0%, #10b981 100%)' }}>
-              <svg width="16" height="16" viewBox="0 0 20 20" fill="none">
-                <path d="M10 1.5C10 1.5 4 5 4 10.5a6 6 0 0 0 12 0c0-5.5-6-9-6-9z" fill="#ffffff"/>
-              </svg>
-            </div>
+            <img src="/icon-192.png" alt="Croply" className="w-8 h-8 rounded-xl object-cover shadow-xs border border-emerald-400/40 flex-shrink-0" />
             <div>
               <div className="text-sm font-extrabold tracking-tight text-slate-900 dark:text-white leading-none">Croply</div>
               <div className="text-[11px] font-semibold text-emerald-600 dark:text-emerald-400 mt-1">Smart Farming AI</div>

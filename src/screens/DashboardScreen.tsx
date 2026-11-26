@@ -155,12 +155,7 @@ export default function DashboardScreen({ user, onLogout, onReplayIntro }: Props
           <div className="flex items-center gap-3">
             {/* Mobile / Compact logo */}
             <div className="flex items-center gap-2.5">
-              <div className="w-8 h-8 rounded-xl flex items-center justify-center flex-shrink-0 shadow-xs"
-                style={{ background: 'linear-gradient(135deg, #059669 0%, #10b981 100%)' }}>
-                <svg width="16" height="16" viewBox="0 0 20 20" fill="none">
-                  <path d="M10 1.5C10 1.5 4 5 4 10.5a6 6 0 0 0 12 0c0-5.5-6-9-6-9z" fill="#ffffff"/>
-                </svg>
-              </div>
+              <img src="/icon-192.png" alt="Croply" className="w-8 h-8 rounded-xl object-cover shadow-xs border border-emerald-400/40 flex-shrink-0" />
               <div className="hidden sm:block">
                 <div className="text-sm font-extrabold tracking-tight" style={{ color: isDark ? '#f8fafc' : '#0f172a' }}>
                   {settings.farmName || 'Smart Farm'}
