@@ -1,76 +1,77 @@
-@import url('https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap');
 @import 'tailwindcss';
 
 @theme {
-  --font-display: 'DM Serif Display', Georgia, serif;
-  --font-body: 'Inter', system-ui, sans-serif;
+  --font-display: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-body: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
   --font-mono: 'JetBrains Mono', monospace;
 
   --color-forest-950: #040c06;
   --color-forest-900: #081610;
-  --color-forest-800: #102819;
-  --color-forest-700: #1a3d26;
-  --color-forest-600: #245234;
-  --color-forest-500: #306844;
-  --color-forest-400: #4a9060;
-  --color-forest-300: #6eb888;
-  --color-forest-200: #a4d4b8;
-  --color-forest-100: #d4ecdf;
+  --color-forest-800: #0f2316;
+  --color-forest-700: #163622;
+  --color-forest-600: #1d4b30;
+  --color-forest-500: #059669;
+  --color-forest-400: #10b981;
+  --color-forest-300: #34d399;
+  --color-forest-200: #a7f3d0;
+  --color-forest-100: #d1fae5;
 
-  --color-cream-50: #faf8f2;
-  --color-cream-100: #f3efe4;
-  --color-cream-200: #e5ddc8;
-  --color-cream-300: #d0c8ae;
+  --color-cream-50: #f8fafc;
+  --color-cream-100: #f1f5f9;
+  --color-cream-200: #e2e8f0;
+  --color-cream-300: #cbd5e1;
 
-  --color-earth-900: #1e1208;
-  --color-earth-800: #382010;
-  --color-earth-700: #543218;
-  --color-earth-600: #7a4e2a;
+  --color-earth-900: #0f172a;
+  --color-earth-800: #1e293b;
+  --color-earth-700: #334155;
+  --color-earth-600: #475569;
 
-  --color-gold-600: #9a7018;
-  --color-gold-500: #b88a28;
-  --color-gold-400: #cca840;
-  --color-gold-300: #e0c868;
+  --color-gold-600: #d97706;
+  --color-gold-500: #f59e0b;
+  --color-gold-400: #fbbf24;
+  --color-gold-300: #fde68a;
 
-  --color-tomato-800: #7a2010;
-  --color-tomato-700: #9e3218;
-  --color-tomato-600: #c04428;
-  --color-tomato-500: #d85a3a;
-  --color-tomato-400: #e87858;
+  --color-tomato-800: #991b1b;
+  --color-tomato-700: #b91c1c;
+  --color-tomato-600: #dc2626;
+  --color-tomato-500: #ef4444;
+  --color-tomato-400: #f87171;
 
-  --color-amber-600: #b06820;
-  --color-amber-500: #c87c30;
-  --color-amber-400: #dc9848;
+  --color-amber-600: #d97706;
+  --color-amber-500: #f59e0b;
+  --color-amber-400: #fbbf24;
 }
 
 html, body, #root {
   height: 100%;
   font-family: var(--font-body);
+  letter-spacing: -0.015em;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-/* ── Theme Definitions ────────────────────────────── */
+/* ── AgriVision Modern SaaS Theme Definitions ────────────────────────────── */
 .theme-light {
-  --bg-app: #f5f1e8;
+  --bg-app: #f4f6f8;
   --bg-card: #ffffff;
-  --bg-card-subtle: rgba(0, 0, 0, 0.03);
+  --bg-card-subtle: #f8fafc;
   --bg-header: #ffffff;
-  --border-card: rgba(0, 0, 0, 0.07);
-  --text-main: #1a2a1e;
-  --text-sub: #5a6a5e;
-  --text-muted: #8a9a8e;
+  --border-card: rgba(226, 232, 240, 0.85);
+  --text-main: #0f172a;
+  --text-sub: #475569;
+  --text-muted: #94a3b8;
 }
 
 .theme-dark {
-  --bg-app: #06120a;
-  --bg-card: #0d2216;
-  --bg-card-subtle: rgba(74, 144, 96, 0.08);
-  --bg-header: #091a10;
-  --border-card: rgba(74, 144, 96, 0.22);
-  --text-main: #e4f0e8;
-  --text-sub: #9ac2a7;
-  --text-muted: #6a9277;
+  --bg-app: #090d16;
+  --bg-card: #111827;
+  --bg-card-subtle: #162032;
+  --bg-header: #0f172a;
+  --border-card: rgba(30, 41, 59, 0.9);
+  --text-main: #f8fafc;
+  --text-sub: #94a3b8;
+  --text-muted: #64748b;
 }
 
 * {
@@ -298,3 +299,80 @@ html, body, #root {
     animation: fadeIn 0.3s ease-out forwards;
   }
 }
+
+/* ── AgriVision Modern SaaS UI Utilities ─────────── */
+.agri-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-card);
+  border-radius: 1.25rem;
+  box-shadow: 0 1px 3px 0 rgba(15, 23, 42, 0.04), 0 1px 2px -1px rgba(15, 23, 42, 0.04);
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.agri-card:hover {
+  box-shadow: 0 4px 12px 0 rgba(15, 23, 42, 0.06);
+}
+
+.agri-pill-nav {
+  background: rgba(241, 245, 249, 0.9);
+  padding: 0.25rem;
+  border-radius: 9999px;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  border: 1px solid rgba(226, 232, 240, 0.8);
+}
+
+.theme-dark .agri-pill-nav {
+  background: rgba(17, 24, 39, 0.8);
+  border-color: rgba(30, 41, 59, 0.8);
+}
+
+.agri-pill-btn {
+  padding: 0.4rem 1rem;
+  border-radius: 9999px;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  transition: all 0.15s ease;
+  color: var(--text-sub);
+}
+
+.agri-pill-btn:hover {
+  color: var(--text-main);
+  background: rgba(255, 255, 255, 0.5);
+}
+
+.agri-pill-btn-active {
+  background: #ffffff !important;
+  color: #0f172a !important;
+  font-weight: 600;
+  box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.08), 0 1px 2px -1px rgba(0, 0, 0, 0.04);
+  border: 1px solid rgba(226, 232, 240, 0.8);
+}
+
+.theme-dark .agri-pill-btn-active {
+  background: #1e293b !important;
+  color: #f8fafc !important;
+  border-color: rgba(51, 65, 85, 0.8);
+}
+
+.agri-btn-emerald {
+  background: #059669;
+  color: #ffffff;
+  border-radius: 9999px;
+  padding: 0.5rem 1.15rem;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  transition: all 0.15s ease;
+  box-shadow: 0 1px 2px 0 rgba(5, 150, 105, 0.2);
+}
+
+.agri-btn-emerald:hover {
+  background: #047857;
+  box-shadow: 0 2px 6px 0 rgba(5, 150, 105, 0.35);
+  transform: translateY(-1px);
+}
+

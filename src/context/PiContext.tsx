@@ -63,10 +63,21 @@ export const PiProvider: React.FC<{ children: React.ReactNode }> = ({ children }
   const [lastError, setLastError] = useState<string | null>(null);
   const [lastApiCall, setLastApiCall] = useState<ApiCallRecord | null>(null);
 
-  const [userLocation, setUserLocation] = useState<{ lat: number; lng: number; name: string }>({
-    lat: 18.5204,
-    lng: 73.8567,
-    name: 'Pune District, Maharashtra',
+  const [userLocation, setUserLocation] = useState<{ lat: number; lng: number; name: string }>(() => {
+    try {
+      const saved = localStorage.getItem('sfa_selected_location');
+      if (saved) {
+        const parsed = JSON.parse(saved);
+        if (parsed?.lat && parsed?.lng) {
+          return { lat: parsed.lat, lng: parsed.lng, name: parsed.name || 'Belagavi, Karnataka' };
+        }
+      }
+    } catch {}
+    return {
+      lat: 15.8560,
+      lng: 74.5777,
+      name: 'Belagavi, Karnataka',
+    };
   });
   const userLocationRef = useRef(userLocation);
   userLocationRef.current = userLocation;
