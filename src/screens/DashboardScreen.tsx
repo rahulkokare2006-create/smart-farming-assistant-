@@ -113,7 +113,7 @@ export default function DashboardScreen({ user, onLogout, onReplayIntro }: Props
     onLogout();
   }
 
-  const isDark = settings.theme === 'dark';
+  const isDark = false;
 
   const selectedLocationName = (() => {
     try {
@@ -222,20 +222,6 @@ export default function DashboardScreen({ user, onLogout, onReplayIntro }: Props
                 );
               })}
             </div>
-
-            {/* Quick Theme Toggle */}
-            <button
-              onClick={() => setSettings({ ...settings, theme: isDark ? 'light' : 'dark' })}
-              className="w-8 h-8 rounded-full flex items-center justify-center text-xs transition-all cursor-pointer"
-              style={{
-                background: isDark ? '#1e293b' : '#f1f5f9',
-                color: isDark ? '#f8fafc' : '#0f172a',
-                border: isDark ? '1px solid #334155' : '1px solid #e2e8f0',
-              }}
-              title="Toggle Light/Dark Theme"
-            >
-              <span>{isDark ? '🌙' : '☀️'}</span>
-            </button>
 
             {/* Alerts bell */}
             <button onClick={() => navigate('alerts')}
