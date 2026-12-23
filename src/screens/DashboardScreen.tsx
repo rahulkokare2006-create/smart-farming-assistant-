@@ -113,15 +113,7 @@ export default function DashboardScreen({ user, onLogout, onReplayIntro }: Props
     onLogout();
   }
 
-  const isDark = false;
-
-  const selectedLocationName = (() => {
-    try {
-      const raw = localStorage.getItem('sfa_selected_location');
-      if (raw) return JSON.parse(raw)?.name;
-    } catch {}
-    return 'Belgaum';
-  })();
+  const isDark = settings.theme === 'dark';
 
   return (
     <div
@@ -146,75 +138,50 @@ export default function DashboardScreen({ user, onLogout, onReplayIntro }: Props
       {/* Main content area */}
       <main className="flex-1 flex flex-col overflow-hidden">
         {/* Top bar (mobile + desktop) */}
-        <header className="flex items-center justify-between px-6 py-3.5 border-b flex-shrink-0 transition-colors"
+        <header className="flex items-center justify-between px-6 py-4 border-b flex-shrink-0"
           style={{
-            background: isDark ? '#0f172a' : '#ffffff',
-            borderColor: isDark ? 'rgba(30, 41, 59, 0.9)' : 'rgba(226, 232, 240, 0.85)',
-            boxShadow: isDark ? '0 1px 3px 0 rgba(0,0,0,0.3)' : '0 1px 3px 0 rgba(15, 23, 42, 0.04)',
+            background: isDark ? '#091a10' : '#fff',
+            borderColor: isDark ? 'rgba(74,144,96,0.2)' : 'rgba(0,0,0,0.07)',
+            boxShadow: isDark ? '0 1px 8px rgba(0,0,0,0.3)' : '0 1px 4px rgba(0,0,0,0.04)',
           }}>
           <div className="flex items-center gap-3">
-            {/* Mobile / Compact logo */}
-            <div className="flex items-center gap-2.5">
-              <img src="/icon-192.png" alt="Croply" className="w-8 h-8 rounded-xl object-cover shadow-xs border border-emerald-400/40 flex-shrink-0" />
-              <div className="hidden sm:block">
-                <div className="text-sm font-extrabold tracking-tight" style={{ color: isDark ? '#f8fafc' : '#0f172a' }}>
-                  {settings.farmName || 'Smart Farm'}
-                </div>
-                <div className="text-[11px] font-medium" style={{ color: isDark ? '#94a3b8' : '#64748b' }}>
-                  {settings.crop || 'Tomato'} · {selectedLocationName || 'Belgaum'}
-                </div>
+            {/* Mobile logo */}
+            <div className="lg:hidden flex items-center gap-2">
+              <div className="w-6 h-6 rounded-lg flex items-center justify-center"
+                style={{ background: 'linear-gradient(135deg, #265438 0%, #3a7a52 100%)' }}>
+                <svg width="12" height="12" viewBox="0 0 20 20" fill="none">
+                  <path d="M10 1.5C10 1.5 4 5 4 10.5a6 6 0 0 0 12 0c0-5.5-6-9-6-9z" fill="rgba(212,236,220,0.9)"/>
+                </svg>
+              </div>
+            </div>
+            <div>
+              <div className="text-sm font-semibold" style={{ color: isDark ? '#e4f0e8' : '#1a2a1e' }}>
+                {currentView === 'overview' ? t.navOverview : currentView === 'risk' ? t.navRisk : currentView === 'scan' ? t.navScan : currentView === 'alerts' ? t.navAlerts : currentView === 'nodes' ? t.navNodes : currentView === 'analytics' ? t.navAnalytics : t.navSettings}
+              </div>
+              <div className="hidden sm:block text-xs" style={{ color: isDark ? '#6a9277' : '#9aaa9e', fontFamily: 'var(--font-mono)' }}>
+                {settings.farmName} · {settings.crop}
               </div>
             </div>
           </div>
-
-          {/* AgriVision Signature Center Pill Navigation */}
-          <div className="hidden md:flex items-center agri-pill-nav">
-            {([
-              { id: 'overview', label: t.navOverview },
-              { id: 'scan', label: t.navScan || 'Plant Scan' },
-              { id: 'risk', label: t.navRisk },
-              { id: 'alerts', label: t.navAlerts, badge: unreadAlerts },
-              { id: 'nodes', label: t.navNodes },
-              { id: 'analytics', label: t.navAnalytics },
-              { id: 'settings', label: t.navSettings },
-            ] as const).map(item => {
-              const active = currentView === item.id;
-              return (
-                <button
-                  key={item.id}
-                  onClick={() => navigate(item.id as NavView)}
-                  className={`agri-pill-btn flex items-center gap-1.5 cursor-pointer ${active ? 'agri-pill-btn-active' : ''}`}
-                >
-                  <span>{item.label}</span>
-                  {item.badge && item.badge > 0 ? (
-                    <span className="px-1.5 py-0.2 rounded-full text-[10px] bg-rose-500 text-white font-bold">
-                      {item.badge}
-                    </span>
-                  ) : null}
-                </button>
-              );
-            })}
-          </div>
-
-          <div className="flex items-center gap-2.5">
+          <div className="flex items-center gap-3">
             {/* Global Top-Bar Language Switcher */}
-            <div className="flex items-center gap-0.5 p-0.5 rounded-full"
+            <div className="flex items-center gap-1 px-2 py-1 rounded-xl"
               style={{
-                background: isDark ? 'rgba(30, 41, 59, 0.8)' : '#f1f5f9',
-                border: isDark ? '1px solid rgba(51, 65, 85, 0.8)' : '1px solid rgba(226, 232, 240, 0.8)',
+                background: isDark ? 'rgba(74,144,96,0.15)' : 'rgba(0,0,0,0.04)',
+                border: isDark ? '1px solid rgba(74,144,96,0.25)' : '1px solid rgba(0,0,0,0.08)',
               }}>
+              <span className="text-xs opacity-70 pl-1">🌐</span>
               {(['mr', 'hi', 'kn', 'en'] as const).map(langKey => {
                 const active = (settings.language || 'mr') === langKey;
-                const label = langKey === 'mr' ? 'मर' : langKey === 'hi' ? 'हि' : langKey === 'kn' ? 'ಕ' : 'En';
+                const label = langKey === 'mr' ? 'मराठी' : langKey === 'hi' ? 'हिंदी' : langKey === 'kn' ? 'ಕನ್ನಡ' : 'En';
                 return (
                   <button
                     key={langKey}
                     onClick={() => setSettings({ ...settings, language: langKey })}
-                    className="px-2 py-0.5 rounded-full text-[11px] font-bold transition-all cursor-pointer"
+                    className="px-2 py-0.5 rounded-lg text-xs font-bold transition-all"
                     style={{
-                      background: active ? (isDark ? '#059669' : '#ffffff') : 'transparent',
-                      color: active ? (isDark ? '#ffffff' : '#0f172a') : isDark ? '#94a3b8' : '#64748b',
-                      boxShadow: active ? '0 1px 2px rgba(0,0,0,0.06)' : 'none',
+                      background: active ? '#265438' : 'transparent',
+                      color: active ? '#ffffff' : isDark ? '#a0c4ac' : '#5a6a5e',
                     }}
                   >
                     {label}
@@ -223,41 +190,68 @@ export default function DashboardScreen({ user, onLogout, onReplayIntro }: Props
               })}
             </div>
 
+            {/* Raspberry Pi Connection Host Indicator */}
+            <button
+              onClick={() => navigate('settings')}
+              className="hidden md:flex items-center gap-2 px-3 py-1 rounded-xl transition-all cursor-pointer hover:opacity-90"
+              style={{
+                background: isOnline ? 'rgba(74,144,96,0.12)' : 'rgba(192,68,40,0.12)',
+                border: isOnline ? '1px solid rgba(74,144,96,0.3)' : '1px solid rgba(192,68,40,0.3)',
+              }}
+              title="Click to configure Raspberry Pi IP settings"
+            >
+              <div className="w-2 h-2 rounded-full" style={{ background: isOnline ? '#4a9060' : '#c04428' }} />
+              <span className="text-xs font-mono font-semibold" style={{ color: isOnline ? (isDark ? '#6eb888' : '#306844') : '#c04428' }}>
+                Pi: {piHost}
+              </span>
+            </button>
+
+            {/* Quick Theme Toggle */}
+            <button
+              onClick={() => setSettings({ ...settings, theme: isDark ? 'light' : 'dark' })}
+              className="px-2.5 py-1.5 rounded-xl text-xs font-semibold flex items-center gap-1.5 transition-all duration-150"
+              style={{
+                background: isDark ? 'rgba(74,144,96,0.18)' : 'rgba(0,0,0,0.05)',
+                color: isDark ? '#6eb888' : '#306844',
+                border: isDark ? '1px solid rgba(74,144,96,0.3)' : '1px solid rgba(0,0,0,0.08)',
+              }}
+              title="Toggle Light/Dark Theme"
+            >
+              <span>{isDark ? '🌙 Dark' : '☀️ Light'}</span>
+            </button>
+
+            {/* Connection status badge */}
+            <div className="hidden sm:flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg"
+              style={{
+                background: isOnline ? 'rgba(74,144,96,0.07)' : 'rgba(192,68,40,0.07)',
+                border: isOnline ? '1px solid rgba(74,144,96,0.15)' : '1px solid rgba(192,68,40,0.15)',
+              }}>
+              <span className="live-dot" style={{ backgroundColor: isOnline ? '#4a9060' : '#c04428', width: 6, height: 6 }} />
+              <span className="text-xs font-mono font-semibold" style={{ color: isOnline ? (isDark ? '#6eb888' : '#4a7a50') : '#c04428' }}>
+                {isOnline ? 'Pi Connected' : 'Pi Offline'}
+              </span>
+            </div>
+
             {/* Alerts bell */}
             <button onClick={() => navigate('alerts')}
-              className="relative w-8 h-8 rounded-full flex items-center justify-center transition-all cursor-pointer"
-              style={{
-                background: isDark ? '#1e293b' : '#f1f5f9',
-                border: isDark ? '1px solid #334155' : '1px solid #e2e8f0',
-              }}>
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke={unreadAlerts > 0 ? '#ef4444' : (isDark ? '#94a3b8' : '#64748b')} strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+              className="relative w-8 h-8 flex items-center justify-center rounded-xl transition-all duration-150"
+              style={{ background: unreadAlerts > 0 ? 'rgba(192,68,40,0.07)' : 'rgba(0,0,0,0.04)' }}>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke={unreadAlerts > 0 ? '#c04428' : '#8a9a8e'} strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
                 <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/>
                 <path d="M13.73 21a2 2 0 0 1-3.46 0"/>
               </svg>
               {unreadAlerts > 0 && (
-                <span className="absolute -top-0.5 -right-0.5 w-4 h-4 rounded-full text-[9px] flex items-center justify-center font-bold bg-rose-500 text-white">
+                <span className="absolute -top-0.5 -right-0.5 w-4 h-4 rounded-full text-[9px] flex items-center justify-center font-bold"
+                  style={{ background: '#c04428', color: '#fff' }}>
                   {unreadAlerts}
                 </span>
               )}
             </button>
 
-            {/* AgriVision Pill Primary Action Button */}
-            <button
-              onClick={() => navigate('scan')}
-              className="agri-btn-emerald hidden lg:inline-flex cursor-pointer"
-              title="Instant AI Plant Health Scan"
-            >
-              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
-                <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/>
-                <circle cx="12" cy="13" r="4"/>
-              </svg>
-              <span>Scan Plant</span>
-            </button>
-
             {/* Avatar - Opens Farmer Profile */}
             <button onClick={() => setShowProfileModal(true)}
-              className="w-8 h-8 rounded-full flex items-center justify-center text-xs font-bold transition-transform active:scale-95 shadow-xs cursor-pointer border border-emerald-400/40"
-              style={{ background: 'linear-gradient(135deg, #059669 0%, #10b981 100%)', color: '#ffffff' }}
+              className="w-8 h-8 rounded-xl flex items-center justify-center text-xs font-bold transition-transform active:scale-95 shadow-sm"
+              style={{ background: 'linear-gradient(135deg, #265438 0%, #3a7a52 100%)', color: '#ffffff' }}
               title="Click to view Farmer Profile & Logout">
               {user.name.charAt(0).toUpperCase()}
             </button>
